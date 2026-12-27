@@ -1,0 +1,28 @@
+{
+ "name": "Hayfa Fashion Hub",
+ "short_name": "Hayfa",
+ "description": "Fashion That Defines You \u2014 order on WhatsApp",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf6f2",
+ "theme_color": "#0b1630",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
