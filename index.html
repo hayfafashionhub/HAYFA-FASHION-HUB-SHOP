@@ -219,6 +219,31 @@ header .search:focus{background:#fff;border-color:var(--rose);outline:0}
 #shop.sechead,#shop .sechead{margin-top:6px}
 .listbar button{border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy2))}
 @media(min-width:700px){.gal img{height:460px}.sheet{align-items:center}.sheet>div{border-radius:26px}}
+
+/* v4.1 polish */
+.polcard{background:linear-gradient(145deg,#0b1630,#17275a);color:#fff;border-radius:22px;padding:24px 22px;box-shadow:0 12px 30px rgba(11,22,48,.22);margin-bottom:12px}
+.polcard .pk{font:700 10.5px "Plus Jakarta Sans";letter-spacing:.22em;text-transform:uppercase;color:#e8b9a6}
+.polcard h2{font:700 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:8px 0 10px;color:#fff}
+.polcard p{margin:0 0 16px;font:500 14px/1.6 "Plus Jakarta Sans";color:#dfe5f5;max-width:60ch}
+.rm{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:10px 20px;font:700 13.5px "Plus Jakarta Sans";cursor:pointer}
+.rm span{display:inline-block;transition:transform .2s}.rm:active span,.rm:hover span{transform:translateX(4px)}
+.wtrack{scroll-behavior:smooth}
+.ws{min-height:210px;padding:26px 22px 28px}
+.ws h3{font-size:38px}
+.ws p{font-size:14px;max-width:32ch}
+.wcta{background:rgba(255,255,255,.95);padding:10px 22px}
+.wdots{margin-top:11px}
+.wdots i{cursor:pointer;height:6px;width:6px}.wdots i.on{width:26px}
+.wish{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.ccs .cc{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.ccs .cc:nth-child(2){animation-delay:.06s}.ccs .cc:nth-child(3){animation-delay:.12s}.ccs .cc:nth-child(4){animation-delay:.18s}.ccs .cc:nth-child(5){animation-delay:.24s}
+.trust div{animation:rise .6s .3s cubic-bezier(.2,.7,.2,1) both}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:6px 14px;font:600 12.5px "Plus Jakarta Sans";cursor:pointer}
+.chips button:active{background:#f1ecea}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wish,.ccs .cc,.trust div{animation:none}}
 </style></head><body>
 
 <header>
@@ -228,6 +253,7 @@ header .search:focus{background:#fff;border-color:var(--rose);outline:0}
 </header>
 
 <main class="wrap" id="top">
+  <div class="chips" id="chips"><button data-q="kurti">Kurti</button><button data-q="saree">Saree</button><button data-q="lehenga">Lehenga</button><button data-q="gown">Gown</button><button data-q="shirt">Shirt</button><button data-q="kids">Kids</button></div>
   <nav class="ccs" aria-label="Shop by category">
     <button class="cc" data-gocat="Ladies"><i style="background:linear-gradient(135deg,#f6c1d6,#e8639a)">👗</i><span>Ladies</span></button>
     <button class="cc" data-gocat="Men"><i style="background:linear-gradient(135deg,#b7d3f5,#3f6fcf)">👔</i><span>Men</span></button>
@@ -265,7 +291,7 @@ header .search:focus{background:#fff;border-color:var(--rose);outline:0}
     </div>
   </section>
 
-  <section id="policy"><div class="sechead"><div><h2>Order, Shipping, Return &amp; Refund Policy</h2><small class="upd">Fashion That Defines You</small></div></div><div class="doc polsum"><ul><li><b>Orders</b> are confirmed only after we confirm them with you on WhatsApp.</li><li><b>Payment:</b> Cash on Delivery may be available for eligible orders. Details are shared when you order.</li><li><b>Delivery:</b> Dispatched after confirmation. Estimated time is shared when your order is confirmed.</li><li><b>Returns:</b> No return or exchange for change of mind or a wrongly selected size. Damaged, defective or wrong products are reviewed.</li><li><b>Problem with your parcel?</b> Contact us within 24 hours of delivery, with photos or a continuous unboxing video.</li><li><b>Refunds:</b> Approved refunds are generally initiated within 5–7 business days.</li></ul><details class="pd"><summary>Read full policy (11 points)</summary><div id="polbox"></div></details></div><div class="doc"><h3>⚠️ Disclaimer</h3><ul><li><b>Colours</b> may look slightly different on your screen because of lighting and display settings. Photos are for reference.</li><li><b>Sizes and measurements</b> are as listed. If you are unsure, ask us on WhatsApp before ordering.</li><li><b>Stock is limited.</b> Availability, price and delivery time are confirmed only after we confirm your order.</li><li>Product descriptions are given in good faith. Please contact us for any detail you would like to confirm.</li></ul></div></section>
+  <section id="policy"><div class="polcard"><div class="pk">Our promise</div><h2>Orders, Delivery &amp; Returns</h2><p>Every order is confirmed with you on WhatsApp before dispatch. Cash on Delivery may be available for eligible orders. Damaged, defective or wrong products are reviewed — just contact us within 24 hours of delivery with photos or an unboxing video.</p><button class="rm" data-polmore="1">Read more <span>→</span></button></div></section>
 
   <div class="contact" id="contact">
     <h2>Let's find your style</h2>
@@ -284,10 +310,11 @@ header .search:focus{background:#fff;border-color:var(--rose);outline:0}
 <div class="listbar" id="listbar" hidden><button id="openlist"><span>🛍 My list · <b id="lc">0</b></span><span>View &amp; send →</span></button></div>
 <div id="layer"></div><div id="toast"></div>
 
+<template id="disc"><div class="doc"><h3>⚠️ Disclaimer</h3><ul><li><b>Colours</b> may look slightly different on your screen because of lighting and display settings. Photos are for reference.</li><li><b>Sizes and measurements</b> are as listed. If you are unsure, ask us on WhatsApp before ordering.</li><li><b>Stock is limited.</b> Availability, price and delivery time are confirmed only after we confirm your order.</li><li>Product descriptions are given in good faith. Please contact us for any detail you would like to confirm.</li></ul></div></template>
 <template id="pol"><p class="polintro">Thank you for shopping with HAYFA FASHION HUB. We aim to provide quality fashion products and a smooth shopping experience. Please read our order, delivery, return and refund policy before placing an order.</p><div class="doc"><h3>1. Order Confirmation</h3><ul><li>Orders placed through WhatsApp or our official sales channels will be confirmed after the customer provides the required order details.</li><li>Please check the product name, size, colour, quantity, delivery address and contact number carefully before confirming your order.</li><li>An order is considered confirmed only after confirmation from HAYFA FASHION HUB.</li><li>Product availability and prices are subject to confirmation at the time of ordering.</li></ul></div><div class="doc"><h3>2. Payment &amp; Cash on Delivery (COD)</h3><ul><li>Available payment methods will be communicated at the time of ordering.</li><li>Cash on Delivery (COD) may be available for eligible orders and locations.</li><li>COD orders may require confirmation before dispatch.</li><li>Customers are requested to accept confirmed orders and provide accurate delivery details.</li><li>Any applicable delivery charges or additional charges will be communicated before order confirmation.</li></ul></div><div class="doc"><h3>3. Shipping &amp; Delivery</h3><ul><li>Orders will be dispatched after order confirmation and, where applicable, payment confirmation.</li><li>Estimated delivery time will be communicated at the time of order confirmation.</li><li>Delivery timelines are estimates and may vary due to courier delays, weather, holidays, service disruptions or other circumstances beyond our control.</li><li>Customers are responsible for providing a complete and accurate delivery address and reachable contact number.</li><li>If a parcel is returned due to an incorrect address, repeated failed delivery attempts or customer unavailability, additional shipping charges may apply for reshipping.</li></ul></div><div class="doc"><h3>4. Return &amp; Exchange Policy</h3><p>Returns or exchanges are not accepted for change of mind, personal preference or customer-selected incorrect size when the product has been correctly supplied as ordered and accurately described.</p><p>However, we will review genuine complaints involving:</p><ul><li>Manufacturing defects</li><li>Product damaged during transit</li><li>Wrong product delivered</li><li>Incorrect size dispatched by HAYFA FASHION HUB</li><li>Product significantly different from its description</li></ul><p>Eligible returns or exchanges will be reviewed and handled in accordance with applicable consumer laws.</p><p>Exchange requests are subject to product availability. If an exchange is unavailable, an appropriate resolution may be offered.</p></div><div class="doc"><h3>5. Damaged, Defective or Wrong Product</h3><p>If you receive a damaged, defective or incorrect product:</p><ul><li>Please contact us within 24 hours of delivery, preferably through the official WhatsApp number used for your order.</li><li>Share your order details and clear photos or videos showing the issue.</li><li>A continuous, unedited unboxing video is strongly recommended to help us verify transit damage, missing items or incorrect products.</li><li>Please keep the product, original packaging, tags and invoice until your complaint has been reviewed.</li></ul><p>We will examine the complaint and communicate the available resolution, which may include replacement, exchange, refund or another appropriate solution.</p><p>Reporting within 24 hours helps us investigate promptly. A delay or absence of an unboxing video will not automatically disqualify a genuine complaint or remove any rights available under applicable law.</p></div><div class="doc"><h3>6. Products Not Eligible for Change-of-Mind Returns</h3><p>The following are generally not eligible for return or exchange when supplied correctly:</p><ul><li>Products selected in the wrong size by the customer</li><li>Products ordered in the wrong colour or style by the customer</li><li>Products that do not meet personal preference</li><li>Products showing signs of use, washing, alteration or damage caused after delivery</li></ul><p>This section does not apply to eligible defective, damaged, wrong or misdescribed products.</p></div><div class="doc"><h3>7. Colour, Fabric &amp; Product Appearance</h3><p>Product images are provided to help customers understand the design and appearance of the item.</p><ul><li>Colours may appear slightly different due to lighting, photography or screen settings.</li><li>Minor variations in fabric texture, embroidery, print placement or finishing may occur.</li><li>Such minor variations do not necessarily indicate a defect, provided the product is substantially consistent with its description.</li></ul><p>If a product is significantly different from its description, please contact us for review.</p></div><div class="doc"><h3>8. Cancellation Policy</h3><ul><li>Customers may request cancellation before the order is dispatched.</li><li>Once an order has been dispatched, cancellation may not be possible.</li><li>For prepaid orders cancelled before dispatch and approved for cancellation, the eligible refund will be processed to the original payment method or through another mutually agreed lawful method.</li><li>Orders that have already been dispatched may be subject to the applicable return and refund policy.</li></ul></div><div class="doc"><h3>9. Refund Policy</h3><p>Refunds will be considered for eligible cases, including approved defective, damaged, wrong or misdescribed product complaints.</p><ul><li>Refunds will be processed after the complaint or returned product has been reviewed and approved, where applicable.</li><li>Approved refunds will generally be initiated within 5–7 business days, subject to the payment provider or bank processing time.</li><li>The time taken for the amount to appear in the customer’s account may vary depending on the bank or payment service provider.</li><li>Refunds will normally be made to the original payment method, wherever possible.</li><li>For COD orders, the customer may be asked to provide the details required to process an approved refund securely.</li></ul><p>Shipping charges will be handled according to the reason for the return and applicable consumer law.</p></div><div class="doc"><h3>10. Customer Support</h3><p>For order-related questions, delivery updates, return requests or complaints, please contact HAYFA FASHION HUB through the official WhatsApp contact used for your order.</p><p>Please include your order number, registered name and a brief description of your concern so that we can assist you efficiently.</p></div><div class="doc"><h3>11. Policy Updates</h3><p>HAYFA FASHION HUB may update this policy from time to time. The policy applicable to an order will be the version communicated or made available at the time of order confirmation, subject to applicable law.</p></div></template>
 <script>
 "use strict";
-const APP_VER="4.0";
+const APP_VER="4.2";
 const SHOP0={wa:"917026161919",insta:"hayfafashionhub",yt:"https://www.youtube.com/@hayfafashionhub"};
 let C={products:[],updated:"",showPrice:false,shop:SHOP0},cat="All",q="",list=[];
 const $=s=>document.querySelector(s);
@@ -314,7 +341,7 @@ function drawBar(){
   const cats=["All"].concat(["Ladies","Men","Bridal","Kids"].filter(c=>C.products.some(p=>p.category===c)));
   $("#catbar").innerHTML=cats.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");
 }
-function card(p){const ph=okImg((p.photos||[])[0])?p.photos[0]:"";return '<button class="pc" data-code="'+esc(p.code)+'"><div class="im">'+(ph?'<img loading="lazy" alt="'+esc(p.title)+'" src="'+ph+'">':"")+'<span class="tg">'+esc(p.category)+'</span></div><div class="in"><div class="t">'+esc(p.title)+'</div><div class="p">'+(C.showPrice&&p.price?esc(money(p.price)):"Ask price on WhatsApp")+'</div></div></button>'}
+function card(p){const ph=okImg((p.photos||[])[0])?p.photos[0]:"";return '<button class="pc" data-code="'+esc(p._k||p.code)+'"><div class="im">'+(ph?'<img loading="lazy" alt="'+esc(p.title)+'" src="'+ph+'">':"")+'<span class="tg">'+esc(p.category)+'</span></div><div class="in"><div class="t">'+esc(p.title)+'</div><div class="p">'+(C.showPrice&&p.price?esc(money(p.price)):"Ask price on WhatsApp")+'</div></div></button>'}
 function drawRows(){const box=$("#rows");const ql=q.trim();const cs=["Ladies","Men","Bridal","Kids"].filter(c=>C.products.some(p=>p.category===c));
  if(ql||cat!=="All"||!cs.length){box.innerHTML="";box.hidden=true;return}box.hidden=false;
  box.innerHTML=cs.map(c=>{const L=C.products.filter(p=>p.category===c);return '<section><div class="rh"><h2>'+esc(c)+'</h2><button data-gocat="'+esc(c)+'">See all ('+L.length+') ›</button></div><div class="hrow">'+L.slice(0,12).map(card).join("")+'</div></section>'}).join("")}
@@ -332,7 +359,7 @@ function drawBarList(){
 let cur=null,selC="",selS="";
 function descHtml(t){const out=[];String(t).split("\n").forEach(l=>{l=l.trim();if(!l)return;if(/^(📋|🎨|📏|💰|💳|🚚|🔄)/.test(l))out.push('<div class="lbl dh">'+esc(l)+'</div>');else out.push('<p class="dp">'+esc(l)+'</p>')});return '<div class="desc">'+out.join("")+'</div>'}
 function openProduct(code){
-  const p=C.products.find(x=>x.code===code);if(!p)return;cur=p;selC="";selS="";
+  const p=C.products.find(x=>x._k===code)||C.products.find(x=>x.code===code);if(!p)return;cur=p;selC="";selS="";
   const ph=(p.photos||[]).filter(okImg);
   $("#layer").innerHTML='<div class="sheet" data-close="1"><div role="dialog" aria-label="'+esc(p.title)+'"><div class="sh-top"><span class="lbl" style="margin:0">'+esc(p.category)+'</span><button class="x" data-close="1" aria-label="Close">✕</button></div>'
    +(ph.length?'<div class="gal">'+ph.map(u=>'<img alt="'+esc(p.title)+'" src="'+u+'">').join("")+'</div>':"")
@@ -344,6 +371,7 @@ function openProduct(code){
    +'<div class="pay"><b>💰 Price:</b> '+(C.showPrice&&p.price?esc(money(p.price))+" (free delivery)":"Please ask on WhatsApp")+'<br><b>💳 Payment:</b> '+esc(payText(p.pay))+'</div>'
    +'<p class="upd" style="margin:10px 0 0"><a href="#policy" data-gopol="1" style="color:var(--navy);font-weight:700">Read our full Return &amp; Refund policy →</a></p><div class="acts"><button class="btn wa" data-order="1">💬 Order on WhatsApp</button><button class="btn line" data-add="1">＋ Add to my list</button></div></div></div>';
 }
+function openPol(){$("#layer").innerHTML='<div class="sheet" data-close="1"><div role="dialog" aria-label="Policy"><div class="sh-top"><h3>Order, Shipping, Return &amp; Refund Policy</h3><button class="x" data-close="1" aria-label="Close">✕</button></div>'+$("#pol").innerHTML+$("#disc").innerHTML+'</div></div>'}
 function line(p,c,s,qty,i){return (i?i+") ":"")+"👑 "+p.title+"\nCode: "+p.code+"\nColour: "+(c||"to be confirmed")+"\nSize: "+(s||"to be confirmed")+"\nQty: "+qty+(C.showPrice&&p.price?"\nPrice: "+money(p.price):"")}
 function sendWA(text){const a=document.createElement("a");a.href=waLink(text);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function openList(){
@@ -398,12 +426,13 @@ document.addEventListener("click",e=>{
   const t=e.target;
   const closer=t.closest("[data-close]");if(closer&&(closer.classList.contains("x")||t===closer)){$("#layer").innerHTML="";return}
   let el;
+  if(el=t.closest("[data-q]")){q=el.dataset.q;$("#q").value=q;cat="All";if(typeof drawBar==="function")drawBar();draw();$("#shop").scrollIntoView({behavior:"smooth"});return}
   if(el=t.closest("[data-gocat]")){cat=el.dataset.gocat;q="";$("#q").value="";drawBar();draw();$("#shop").scrollIntoView({behavior:"smooth"});return}
   if(el=t.closest("[data-cat]")){cat=el.dataset.cat;drawBar();draw();return}
   if(el=t.closest("[data-code]")){openProduct(el.dataset.code);return}
   if(el=t.closest("[data-c]")){selC=selC===el.dataset.c?"":el.dataset.c;document.querySelectorAll("#oc .opt").forEach(b=>b.classList.toggle("on",b.dataset.c===selC));return}
   if(el=t.closest("[data-s]")){selS=selS===el.dataset.s?"":el.dataset.s;document.querySelectorAll("#os .opt").forEach(b=>b.classList.toggle("on",b.dataset.s===selS));return}
-  if(t.closest("[data-gopol]")){e.preventDefault();$("#layer").innerHTML="";const el=$("#policy");if(el)el.scrollIntoView({behavior:"smooth"});return}
+  if(t.closest("[data-gopol]")||t.closest("[data-polmore]")){e.preventDefault();openPol();return}
   if(t.closest("[data-order]")&&cur){if(!optsOk())return;openCheckout([{code:cur.code,title:cur.title,colour:selC,size:selS,qty:1}],false);return}
   if(t.closest("[data-add]")&&cur){if(!optsOk())return;const k=list.find(x=>x.code===cur.code&&x.colour===selC&&x.size===selS);if(k)k.qty++;else list.push({code:cur.code,title:cur.title,colour:selC,size:selS,qty:1});saveList();drawBarList();toast("Added to your list ✓");return}
   if(t.closest("#openlist")||t.closest("[data-hlist]")){openList();return}
@@ -463,6 +492,7 @@ function drawWish(){
   tr.innerHTML=S.map(x=>'<div class="ws '+esc(x.t)+'"><span class="em e1">'+x.em[0]+'</span><span class="em e2">'+x.em[1]+'</span><span class="em e3">'+x.em[2]+'</span><span class="em e4">'+x.em[3]+'</span><small>'+esc(x.k)+'</small><h3>'+esc(x.h)+'</h3><p>'+esc(x.s)+'</p>'+(x.cta?'<a class="wcta" href="'+esc(x.href)+'"'+(x.ext?' target="_blank" rel="noopener"':'')+'>'+esc(x.cta)+'</a>':"")+'</div>').join("");
   dots.innerHTML=S.map((_,i)=>'<i class="'+(i?"":"on")+'"></i>').join("");
   box.hidden=false;wIdx=0;tr.scrollLeft=0;
+  dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i>=0){wPause=Date.now()+9000;tr.scrollTo({left:i*(tr.clientWidth+12),behavior:"smooth"})}};
   tr.onscroll=()=>{const w=tr.clientWidth+12;const i=Math.round(tr.scrollLeft/w);if(i!==wIdx){wIdx=i;[...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i))}};
   ["touchstart","pointerdown","wheel"].forEach(ev=>tr.addEventListener(ev,()=>{wPause=Date.now()+9000},{passive:true}));
   clearInterval(wTimer);
@@ -472,6 +502,7 @@ async function load(){
   try{const r=await fetch("catalog.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();
     C={products:Array.isArray(j.products)?j.products.filter(p=>p&&p.code&&p.title):[],updated:j.updated||"",showPrice:!!j.showPrice,banners:Array.isArray(j.banners)?j.banners.slice(0,3):[],shop:Object.assign({},SHOP0,j.shop||{})}}
   catch(e){try{const r=await caches.match("catalog.json");if(r){const j=await r.json();C={products:j.products||[],updated:j.updated||"",showPrice:!!j.showPrice,banners:Array.isArray(j.banners)?j.banners.slice(0,3):[],shop:Object.assign({},SHOP0,j.shop||{})}}}catch(x){}}
+  C.products.forEach((x,i)=>{x._k="k"+i});
   $("#upd").textContent=C.updated?"Updated "+C.updated:"";
   setLinks();drawBar();draw();drawBarList();drawWish();
 }
@@ -481,7 +512,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;$("#instbtn"
 $("#instbtn").addEventListener("click",async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;$("#instbtn").hidden=true});
 addEventListener("appinstalled",()=>{$("#instbtn").hidden=true});
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-$("#polbox").innerHTML=$("#pol").innerHTML;$("#ver").textContent=APP_VER;
+$("#ver").textContent=APP_VER;
 async function hardUpdate(){toast("Updating…");try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.filter(r=>r.scope.indexOf(location.pathname.replace(/[^/]*$/,""))>-1).map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith("hayfa-shop-")).map(k=>caches.delete(k)))}catch(e){}location.reload()}
 $("#updapp").addEventListener("click",hardUpdate);
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had||document.querySelector(".ubar"))return;const b=document.createElement("div");b.className="ubar";b.innerHTML='A new version is ready <button>Refresh</button>';b.querySelector("button").onclick=()=>location.reload();document.body.appendChild(b)})}

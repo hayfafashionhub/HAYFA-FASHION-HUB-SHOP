@@ -1,4 +1,4 @@
-const C="hayfa-shop-v15";
+const C="hayfa-shop-v17";
 const SHELL=["./","./index.html","./manifest.json","./catalog.json","./logo-wide.png","./logo-stack.png","./icon-v2-192.png","./icon-v2-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(f=>fetch(f,{cache:"reload"}).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("hayfa-shop-")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
