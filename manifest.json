@@ -1,6 +1,6 @@
 {
- "name": "Hayfa Fashion Hub",
- "short_name": "Hayfa",
+ "name": "Hayfa Fashion App",
+ "short_name": "Hayfa Fashion App",
  "description": "Fashion That Defines You \u2014 order on WhatsApp",
  "start_url": "./index.html",
  "scope": "./",
