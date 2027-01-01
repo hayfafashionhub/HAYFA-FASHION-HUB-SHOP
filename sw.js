@@ -1,5 +1,5 @@
-const C="hayfa-shop-v21";
-const SHELL=["./","./index.html","./manifest.json","./catalog.json","./logo-wide.png","./logo-stack.png","./icon-v4-192.png","./icon-v4-512.png","./qr-youtube.jpg","./qr-instagram.jpg","./qr-whatsapp.jpg"];
+const C="hayfa-shop-v22";
+const SHELL=["./","./index.html","./manifest.json","./catalog.json","./logo-wide.png","./logo-stack.png","./icon-v5-192.png","./icon-v5-512.png","./qr-youtube.jpg","./qr-instagram.jpg","./qr-whatsapp.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(f=>fetch(f,{cache:"reload"}).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("hayfa-shop-")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
