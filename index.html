@@ -460,7 +460,7 @@ setInterval(function(){var l=document.getElementById("lc"),n=document.getElement
 </script>
 <script>
 "use strict";
-const APP_VER="5.7";
+const APP_VER="5.8";
 const SHOP0={wa:"917026161919",insta:"hayfafashionhub",yt:"https://www.youtube.com/@hayfafashionhub"};
 let C={products:[],updated:"",showPrice:false,shop:SHOP0},cat="All",q="",list=[];
 const $=s=>document.querySelector(s);
@@ -486,7 +486,7 @@ function setLinks(){
 const CATS=["Ladies","Men","Bridal","Kids","Footwear","Bags","Accessories"];
 function drawBar(){
   const cats=["All"].concat(CATS.filter(c=>C.products.some(p=>p.category===c)));
-  document.querySelectorAll(".cc[data-opt]").forEach(b=>{b.hidden=!C.products.some(p=>p.category===b.dataset.gocat)});
+  document.querySelectorAll(".cc[data-gocat]").forEach(b=>{if(b.dataset.gocat!=="All")b.hidden=!C.products.some(p=>p.category===b.dataset.gocat)});
   $("#catbar").innerHTML=cats.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");
 }
 function card(p){const ph=okImg((p.photos||[])[0])?p.photos[0]:"";return '<button class="pc" data-code="'+esc(p._k||p.code)+'"><div class="im">'+(ph?'<img loading="lazy" alt="'+esc(p.title)+'" src="'+ph+'">':"")+'<span class="tg">'+esc(p.category)+'</span><span class="cd">'+esc(p.code)+'</span></div><div class="in"><div class="t">'+esc(p.title)+'</div><div class="p">'+(C.showPrice&&p.price?'<span class="pr">'+esc(money(p.price))+'</span>':'<span class="pp">💬 Ask price</span>')+'<span class="go">View →</span></div></div></button>'}
@@ -662,6 +662,8 @@ function wishSlides(now){
     cust.push({n:"custom",t:"t-custom",em:["✨","🛍️","💫","✨"],h:b.title.slice(0,60),s:String(b.sub||"").slice(0,140),k:"Hayfa Fashion Hub"})});
   const slides=out.slice(0,2).concat(cust.slice(0,2));
   slides.push({n:"new",t:"t-new",em:["👗","💃","✨","🛍️"],h:"Discover Your Style",s:"Ladies · Men · Bridal · Kids · Footwear · Bags — browse our collection.",k:"Hayfa Fashion Hub",cta:"Shop now",href:"#shop"});
+  const CS={Men:["Men's Collection","👔","🧥","👞","✨","t-brand"],Footwear:["Footwear Collection","👟","👠","🥿","✨","t-new"],Bags:["Bags Collection","👜","🎒","👛","✨","t-pink"],Ladies:["Ladies Collection","👗","💃","🌸","✨","t-pink"],Bridal:["Bridal Collection","👰","💍","👑","✨","t-new"],Kids:["Kids Collection","🧸","👶","🎈","✨","t-brand"],Accessories:["Accessories","💍","⌚","🕶️","✨","t-new"]};
+  ["Men","Footwear","Bags","Ladies","Bridal","Kids","Accessories"].forEach(c=>{const n=C.products.filter(p=>p.category===c).length;if(!n)return;const z=CS[c];slides.push({n:"cat"+c,t:z[5],em:[z[1],z[2],z[3],z[4]],h:z[0],s:n+(n===1?" style":" styles")+" available — tap to shop.",k:"Hayfa Fashion Hub",cta:"Shop "+c,href:"#shop",cat:c})});
   slides.push({n:"wa",t:"t-wa",em:["💬","📦","✨","💚"],h:"Order on WhatsApp",s:"Pick a style, share size & colour — we confirm everything with you.",k:"Easy ordering",cta:"Chat with us",href:waLink(HELLO),ext:1});
   slides.push({n:"brand",t:"t-brand",em:["👗","👔","👑","✨"],h:"Fashion That Defines You",s:"You Desire ♥ We Deliver",k:"Hayfa Fashion Hub"});
   return slides;
@@ -670,7 +672,7 @@ let wTimer=null,wIdx=0,wPause=0;
 function drawWish(){
   const box=$("#wish"),tr=$("#wtrack"),dots=$("#wdots");if(!box)return;
   const S=wishSlides(new Date());
-  tr.innerHTML=S.map(x=>'<div class="ws '+esc(x.t)+'"><span class="em e1">'+x.em[0]+'</span><span class="em e2">'+x.em[1]+'</span><span class="em e3">'+x.em[2]+'</span><span class="em e4">'+x.em[3]+'</span><small>'+esc(x.k)+'</small><h3>'+esc(x.h)+'</h3><p>'+esc(x.s)+'</p>'+(x.cta?'<a class="wcta" href="'+esc(x.href)+'"'+(x.ext?' target="_blank" rel="noopener"':'')+'>'+esc(x.cta)+'</a>':"")+'</div>').join("");
+  tr.innerHTML=S.map(x=>'<div class="ws '+esc(x.t)+'"><span class="em e1">'+x.em[0]+'</span><span class="em e2">'+x.em[1]+'</span><span class="em e3">'+x.em[2]+'</span><span class="em e4">'+x.em[3]+'</span><small>'+esc(x.k)+'</small><h3>'+esc(x.h)+'</h3><p>'+esc(x.s)+'</p>'+(x.cta?'<a class="wcta" href="'+esc(x.href)+'"'+(x.cat?' data-gocat="'+esc(x.cat)+'"':"")+(x.ext?' target="_blank" rel="noopener"':'')+'>'+esc(x.cta)+'</a>':"")+'</div>').join("");
   dots.innerHTML=S.map((_,i)=>'<i class="'+(i?"":"on")+'"></i>').join("");
   box.hidden=false;wIdx=0;tr.scrollLeft=0;
   dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i>=0){wPause=Date.now()+9000;tr.scrollTo({left:i*(tr.clientWidth+12),behavior:"smooth"})}};
