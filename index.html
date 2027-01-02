@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hayfa Fashion App</title>
-<meta name="description" content="Hayfa Fashion Hub — Fashion That Defines You. Ladies, men, bridal and kids wear. Order easily on WhatsApp.">
+<meta name="description" content="Hayfa Fashion Hub — Fashion That Defines You. Ladies, men, bridal and kids wear, footwear and bags. Order easily on WhatsApp.">
 <meta name="theme-color" content="#0b1630">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -373,12 +373,15 @@ footer .lg{background:#fff!important;border-radius:14px!important;padding:6px 10
 </header>
 
 <main class="wrap" id="top">
-  <div class="chips" id="chips"><button data-q="kurti">Kurti</button><button data-q="saree">Saree</button><button data-q="lehenga">Lehenga</button><button data-q="gown">Gown</button><button data-q="shirt">Shirt</button><button data-q="kids">Kids</button></div>
+  <div class="chips" id="chips"><button data-q="kurti">Kurti</button><button data-q="saree">Saree</button><button data-q="lehenga">Lehenga</button><button data-q="gown">Gown</button><button data-q="shirt">Shirt</button><button data-q="kids">Kids</button><button data-q="slippers">Slippers</button><button data-q="bag">Bags</button></div>
   <nav class="ccs" aria-label="Shop by category">
     <button class="cc" data-gocat="Ladies"><i style="background:linear-gradient(135deg,#f6c1d6,#e8639a)">👗</i><span>Ladies</span></button>
     <button class="cc" data-gocat="Men"><i style="background:linear-gradient(135deg,#b7d3f5,#3f6fcf)">👔</i><span>Men</span></button>
     <button class="cc" data-gocat="Bridal"><i style="background:linear-gradient(135deg,#f7dfa8,#c58b4a)">👰</i><span>Bridal</span></button>
     <button class="cc" data-gocat="Kids"><i style="background:linear-gradient(135deg,#c9ecd0,#4fb477)">🧸</i><span>Kids</span></button>
+    <button class="cc" data-gocat="Footwear" data-opt="1" hidden><i style="background:linear-gradient(135deg,#ffd9b3,#e07b39)">👟</i><span>Footwear</span></button>
+    <button class="cc" data-gocat="Bags" data-opt="1" hidden><i style="background:linear-gradient(135deg,#e6cfc0,#a8643c)">👜</i><span>Bags</span></button>
+    <button class="cc" data-gocat="Accessories" data-opt="1" hidden><i style="background:linear-gradient(135deg,#f3e3a5,#c9a227)">💍</i><span>Accessories</span></button>
     <button class="cc" data-gocat="All"><i style="background:linear-gradient(135deg,#d9d2f2,#7a5fd0)">✨</i><span>All</span></button>
   </nav>
   <div class="wish" id="wish" hidden><div class="wtrack" id="wtrack"></div><div class="wdots" id="wdots"></div></div>
@@ -395,7 +398,7 @@ footer .lg{background:#fff!important;border-radius:14px!important;padding:6px 10
   <section id="why">
     <div class="sechead"><h2>Why choose Hayfa Fashion Hub</h2></div>
     <div class="why" data-slider="1">
-      <div><div class="ic">👗</div><b>One home for the family</b><p>Ladies, men, bridal and kids wear.</p></div>
+      <div><div class="ic">👗</div><b>One home for the family</b><p>Ladies, men, bridal and kids wear, plus footwear and bags.</p></div>
       <div><div class="ic">📋</div><b>Clear details before you order</b><p>Fabric, colours and sizes listed.</p></div>
       <div><div class="ic">💬</div><b>Personal help on WhatsApp</b><p>Simple chat ordering, no confusion.</p></div>
       <div><div class="ic">🚚</div><b>Delivery across India</b><p>All over India, free delivery.</p></div>
@@ -457,7 +460,7 @@ setInterval(function(){var l=document.getElementById("lc"),n=document.getElement
 </script>
 <script>
 "use strict";
-const APP_VER="5.5";
+const APP_VER="5.6";
 const SHOP0={wa:"917026161919",insta:"hayfafashionhub",yt:"https://www.youtube.com/@hayfafashionhub"};
 let C={products:[],updated:"",showPrice:false,shop:SHOP0},cat="All",q="",list=[];
 const $=s=>document.querySelector(s);
@@ -480,12 +483,14 @@ function setLinks(){
   const yt=/^https:\/\//.test(s.yt||"")?s.yt:SHOP0.yt;$("#c-yt").href=yt;
   $("#yr").textContent=new Date().getFullYear();
 }
+const CATS=["Ladies","Men","Bridal","Kids","Footwear","Bags","Accessories"];
 function drawBar(){
-  const cats=["All"].concat(["Ladies","Men","Bridal","Kids"].filter(c=>C.products.some(p=>p.category===c)));
+  const cats=["All"].concat(CATS.filter(c=>C.products.some(p=>p.category===c)));
+  document.querySelectorAll(".cc[data-opt]").forEach(b=>{b.hidden=!C.products.some(p=>p.category===b.dataset.gocat)});
   $("#catbar").innerHTML=cats.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");
 }
 function card(p){const ph=okImg((p.photos||[])[0])?p.photos[0]:"";return '<button class="pc" data-code="'+esc(p._k||p.code)+'"><div class="im">'+(ph?'<img loading="lazy" alt="'+esc(p.title)+'" src="'+ph+'">':"")+'<span class="tg">'+esc(p.category)+'</span><span class="cd">'+esc(p.code)+'</span></div><div class="in"><div class="t">'+esc(p.title)+'</div><div class="p">'+(C.showPrice&&p.price?'<span class="pr">'+esc(money(p.price))+'</span>':'<span class="pp">💬 Ask price</span>')+'<span class="go">View →</span></div></div></button>'}
-function drawRows(){const box=$("#rows");const ql=q.trim();const cs=["Ladies","Men","Bridal","Kids"].filter(c=>C.products.some(p=>p.category===c));
+function drawRows(){const box=$("#rows");const ql=q.trim();const cs=CATS.filter(c=>C.products.some(p=>p.category===c));
  if(ql||cat!=="All"||!cs.length){box.innerHTML="";box.hidden=true;return}box.hidden=false;
  box.innerHTML=cs.map(c=>{const L=C.products.filter(p=>p.category===c);return '<section><div class="rh"><h2>'+esc(c)+'</h2><button data-gocat="'+esc(c)+'">See all ('+L.length+') ›</button></div><div class="hrow">'+L.slice(0,12).map(card).join("")+'</div></section>'}).join("")}
 function draw(){
@@ -655,7 +660,7 @@ function wishSlides(now){
     if(b.until&&/^\d{4}-\d{2}-\d{2}$/.test(b.until)){const u=b.until.split("-"),k=dayNo(new Date(+u[0],+u[1]-1,+u[2]));if(today>k)return}
     cust.push({n:"custom",t:"t-custom",em:["✨","🛍️","💫","✨"],h:b.title.slice(0,60),s:String(b.sub||"").slice(0,140),k:"Hayfa Fashion Hub"})});
   const slides=out.slice(0,2).concat(cust.slice(0,2));
-  slides.push({n:"new",t:"t-new",em:["👗","💃","✨","🛍️"],h:"Discover Your Style",s:"Ladies · Men · Bridal · Kids — browse our collection.",k:"Hayfa Fashion Hub",cta:"Shop now",href:"#shop"});
+  slides.push({n:"new",t:"t-new",em:["👗","💃","✨","🛍️"],h:"Discover Your Style",s:"Ladies · Men · Bridal · Kids · Footwear · Bags — browse our collection.",k:"Hayfa Fashion Hub",cta:"Shop now",href:"#shop"});
   slides.push({n:"wa",t:"t-wa",em:["💬","📦","✨","💚"],h:"Order on WhatsApp",s:"Pick a style, share size & colour — we confirm everything with you.",k:"Easy ordering",cta:"Chat with us",href:waLink(HELLO),ext:1});
   slides.push({n:"brand",t:"t-brand",em:["👗","👔","👑","✨"],h:"Fashion That Defines You",s:"You Desire ♥ We Deliver",k:"Hayfa Fashion Hub"});
   return slides;
