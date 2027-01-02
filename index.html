@@ -117,9 +117,9 @@ footer .tag{font:italic 600 19px "Cormorant Garamond",Georgia,serif;color:var(--
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;z-index:80;max-width:90vw;text-align:center}
 .upd{font-size:12px;color:var(--mut)}
 .fld{display:grid;gap:4px;margin-top:10px;font:600 12.5px "Plus Jakarta Sans";color:var(--navy)}
-.fld input,.fld textarea{border:1px solid var(--line);border-radius:12px;padding:12px;font:15px "Plus Jakarta Sans",sans-serif;background:#fff;color:var(--ink);width:100%}
-.fld input:focus,.fld textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
-.fld input.bad,.fld textarea.bad{border-color:#c0392b}
+.fld input,.fld textarea,.fld select{border:1px solid var(--line);border-radius:12px;padding:12px;font:15px "Plus Jakarta Sans",sans-serif;background:#fff;color:var(--ink);width:100%}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid var(--rose);outline-offset:1px}
+.fld input.bad,.fld textarea.bad,.fld select.bad{border-color:#c0392b}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .agree{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px;font-size:14px}
 .agree input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--navy)}
@@ -460,7 +460,7 @@ setInterval(function(){var l=document.getElementById("lc"),n=document.getElement
 </script>
 <script>
 "use strict";
-const APP_VER="5.6";
+const APP_VER="5.7";
 const SHOP0={wa:"917026161919",insta:"hayfafashionhub",yt:"https://www.youtube.com/@hayfafashionhub"};
 let C={products:[],updated:"",showPrice:false,shop:SHOP0},cat="All",q="",list=[];
 const $=s=>document.querySelector(s);
@@ -580,12 +580,13 @@ function openAddress(){
    +'<label class="fld">Mobile number<input id="f-mob" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" value="'+v("mob")+'"></label>'
    +'<label class="fld">Address (house no., street, area)<textarea id="f-addr" rows="3" autocomplete="street-address">'+v("addr")+'</textarea></label>'
    +'<label class="fld">Landmark (optional)<input id="f-land" value="'+v("land")+'"></label>'
-   +'<div class="row2"><label class="fld">City / Town<input id="f-city" autocomplete="address-level2" value="'+v("city")+'"></label><label class="fld">State<input id="f-state" autocomplete="address-level1" value="'+v("state")+'"></label></div>'
+   +'<div class="row2"><label class="fld">City / Town<input id="f-city" autocomplete="address-level2" value="'+v("city")+'"></label><label class="fld">State<select id="f-state" autocomplete="address-level1"><option value="">Select state</option>'+STATES.map(x=>'<option'+(v("state")===x?" selected":"")+'>'+x+'</option>').join("")+'</select></label></div>'
    +'<label class="fld">Pincode<input id="f-pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit pincode" value="'+v("pin")+'"></label>'
    +'<div class="acts"><button class="btn wa" id="f-send" data-send="1" disabled>💬 Order to WhatsApp</button><button class="btn line" data-back2="1">← Back</button></div>'
    +'<p class="upd" style="margin-top:10px">Your details are sent only in the WhatsApp message to us, and saved on this phone to save you typing next time.</p></div></div>';
   ["f-name","f-mob","f-addr","f-city","f-state","f-pin"].forEach(i=>$("#"+i).addEventListener("input",ckCheck));ckCheck();
 }
+const STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
 function ckVals(){const g=i=>($("#"+i).value||"").trim();return{name:g("f-name"),mob:g("f-mob").replace(/\D/g,""),addr:g("f-addr"),land:g("f-land"),city:g("f-city"),state:g("f-state"),pin:g("f-pin").replace(/\D/g,"")}}
 function ckErrs(v){const e=[];if(v.name.length<2)e.push("f-name");if(!/^[6-9]\d{9}$/.test(v.mob))e.push("f-mob");if(v.addr.length<8)e.push("f-addr");if(v.city.length<2)e.push("f-city");if(v.state.length<2)e.push("f-state");if(!/^\d{6}$/.test(v.pin))e.push("f-pin");return e}
 function ckCheck(){const v=ckVals(),e=ckErrs(v);$("#f-send").disabled=!!e.length;["f-name","f-mob","f-addr","f-city","f-state","f-pin"].forEach(i=>{const el=$("#"+i);el.classList.toggle("bad",!!el.value&&e.includes(i))})}
